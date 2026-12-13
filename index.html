@@ -3,377 +3,1082 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Md Sourav Oyaj | AI/ML Engineer</title>
-    <meta name="description" content="Futuristic AI/ML Engineer Portfolio">
-    
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
+    <title>Md Sourav Oyaj — AI/ML Engineer &amp; Flutter Developer</title>
+    <meta name="description" content="Personal website of Md Sourav Oyaj — Computer Science student at IIUC building deep learning models, RAG systems, and Flutter apps.">
+
+    <!-- Editorial Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
-                    colors: {
-                        slate: { 850: '#151e2e', 900: '#0f172a', 950: '#020617' },
-                        flutter: { blue: '#02569B', orange: '#FB8500', light: '#87CEEB' },
-                        cyan: { 400: '#22d3ee', 500: '#06b6d4' }
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
                     },
-                    animation: { 'spin-slow': 'spin 8s linear infinite', 'float': 'float 3s ease-in-out infinite' }
+                    colors: {
+                        paper: '#FBF9F5',
+                        stoneborder: '#E6E1D6',
+                        ink: '#18181B',
+                        muted: '#52525B',
+                        cobalt: '#2563EB',
+                        coral: '#EA580C',
+                        emerald: '#059669',
+                        amber: '#D97706',
+                    }
                 }
             }
         }
     </script>
-    <style>
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-    </style>
 
     <style>
-        body { background-color: #020617; color: #f8fafc; }
-        /* Neural Network Canvas */
-        #particles-js { position: fixed; width: 100%; height: 100%; z-index: -1; top: 0; left: 0; opacity: 0.4; }
-        /* Glassmorphism Utilities */
-        .glass-card {
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.3s ease;
+        html, body {
+            background-color: #FBF9F5;
+            color: #18181B;
+            overflow-x: hidden;
+            max-width: 100%;
         }
-        .glass-card:hover {
-            border-color: rgba(2, 86, 155, 0.6);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px -10px rgba(251, 133, 0, 0.3);
+
+        /* Subtle warm daylight studio backdrop */
+        .studio-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(circle at 8% 10%, rgba(37, 99, 235, 0.06) 0%, transparent 35%),
+                radial-gradient(circle at 92% 16%, rgba(234, 88, 12, 0.06) 0%, transparent 34%),
+                radial-gradient(circle at 80% 80%, rgba(5, 150, 105, 0.05) 0%, transparent 38%),
+                #FBF9F5;
+            pointer-events: none;
         }
-        /* Custom Scrollbar */
+
+        /* Background subtle neuron canvas */
+        #bg-neuron-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.75;
+        }
+
+        /* Editorial card */
+        .editorial-card {
+            background: #FFFFFF;
+            border: 1px solid #E6E1D6;
+            box-shadow: 0 2px 10px rgba(24, 24, 27, 0.03);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .editorial-card:hover {
+            transform: translateY(-3px);
+            border-color: #CBD5E1;
+            box-shadow: 0 14px 30px -12px rgba(24, 24, 27, 0.09);
+        }
+
+        /* Subtle notebook grid for illustration frames */
+        .notebook-grid {
+            background-color: #FFFDF9;
+            background-image:
+                linear-gradient(to right, rgba(24, 24, 27, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(24, 24, 27, 0.04) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Gear & Machine Animations */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes spinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        @keyframes dashFlow {
+            to { stroke-dashoffset: -48; }
+        }
+        @keyframes scanSweep {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(128px); }
+        }
+        @keyframes brainPulse {
+            0%, 100% { opacity: 0.45; transform: scale(1); }
+            50% { opacity: 0.95; transform: scale(1.03); }
+        }
+
+        .gear-cw { transform-origin: center; animation: spinSlow 14s linear infinite; }
+        .gear-ccw { transform-origin: center; animation: spinReverse 10s linear infinite; }
+        .flow-line { stroke-dasharray: 6 6; animation: dashFlow 1.8s linear infinite; }
+        .scanner-bar { animation: scanSweep 3.4s ease-in-out infinite; }
+        .brain-glow { transform-origin: center; animation: brainPulse 3.2s ease-in-out infinite; }
+
+        /* Custom scrollbar */
         ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #020617; }
-        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+        ::-webkit-scrollbar-track { background: #F4EFE6; }
+        ::-webkit-scrollbar-thumb { background: #D6D0C4; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2563EB; }
     </style>
 </head>
-<body class="antialiased relative selection:bg-cyan-500/30 selection:text-cyan-50">
+<body class="antialiased selection:bg-amber-100 selection:text-ink">
 
-    <div id="particles-js"></div>
+    <div class="studio-bg"></div>
+    <canvas id="bg-neuron-canvas" aria-hidden="true"></canvas>
 
-    <header class="fixed top-0 left-0 right-0 z-50 pt-4 px-4">
-        <div class="max-w-5xl mx-auto glass-card rounded-full px-6 py-3 flex justify-between items-center">
-            <div class="font-mono font-bold bg-gradient-to-r from-flutter-blue to-flutter-orange bg-clip-text text-transparent tracking-tighter text-lg">&lt;SO/&gt;</div>
-            <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-300">
-                <a href="#about" class="hover:text-flutter-orange transition-colors">About</a>
-                <a href="#services" class="hover:text-flutter-orange transition-colors">Specializations</a>
-                <a href="#stack" class="hover:text-flutter-orange transition-colors">Stack</a>
-                <a href="#projects" class="hover:text-flutter-orange transition-colors">Projects</a>
+    <!-- Clean Editorial Header -->
+    <header class="sticky top-0 z-50 bg-paper/90 backdrop-blur-md border-b border-stoneborder">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#top" class="flex items-center gap-3 group">
+                <span class="w-8 h-8 rounded-lg bg-ink text-white font-mono text-xs font-semibold flex items-center justify-center group-hover:bg-cobalt transition-colors">
+                    SO
+                </span>
+                <span class="font-bold text-ink tracking-tight">Md Sourav Oyaj</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
+                <a href="#about" class="hover:text-ink transition-colors">About</a>
+                <a href="#lab" class="hover:text-ink transition-colors">Visual Lab</a>
+                <a href="#work" class="hover:text-ink transition-colors">Work</a>
+                <a href="#background" class="hover:text-ink transition-colors">Background</a>
+                <a href="#contact" class="hover:text-ink transition-colors">Contact</a>
             </nav>
-            <a href="#contact" class="bg-flutter-orange/20 text-flutter-orange border border-flutter-orange/50 px-4 py-1.5 rounded-full text-sm hover:bg-flutter-orange hover:text-slate-950 transition-all font-medium">Initialize Form</a>
+
+            <div class="flex items-center gap-3">
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-ink text-white text-sm font-medium hover:bg-cobalt transition-colors">
+                    Say Hello
+                </a>
+                <button id="menu-toggle" aria-label="Open menu" class="md:hidden p-2 rounded-lg border border-stoneborder text-ink hover:bg-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div id="mobile-nav" class="hidden md:hidden border-t border-stoneborder bg-white px-4 py-4 space-y-2 text-sm font-medium text-muted">
+            <a href="#about" class="block py-2 hover:text-ink">About</a>
+            <a href="#lab" class="block py-2 hover:text-ink">Visual Lab</a>
+            <a href="#work" class="block py-2 hover:text-ink">Work</a>
+            <a href="#background" class="block py-2 hover:text-ink">Background</a>
+            <a href="#contact" class="block py-2 text-cobalt font-semibold">Say Hello →</a>
         </div>
     </header>
 
-    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-32 pb-20">
+    <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6">
 
-        <section id="hero" class="min-h-[80vh] flex flex-col justify-center items-center text-center" data-aos="fade-up">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-flutter-blue/50 bg-flutter-blue/10 text-xs font-mono text-flutter-light mb-8">
-                <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-flutter-orange opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-flutter-orange"></span></span>
-                Model Training Active
-            </div>
-            <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-4 bg-clip-text text-transparent bg-gradient-to-b from-white to-slate-500">
-                Md Sourav Oyaj
-            </h1>
-            <h2 class="text-2xl md:text-4xl text-slate-400 font-medium h-12">
-                <span id="typed-text" class="bg-gradient-to-r from-flutter-blue via-flutter-orange to-flutter-blue bg-clip-text text-transparent"></span>
-            </h2>
-            <p class="mt-6 text-slate-500 max-w-2xl text-lg md:text-xl">
-                Architecting intelligent systems. Specializing in neural networks, scalable ML pipelines, and bridging the gap between research and production.
-            </p>
-            <div class="mt-10 flex gap-4">
-                <a href="#projects" class="px-8 py-3 bg-flutter-orange text-white font-semibold rounded-full hover:bg-flutter-orange/90 transition-all shadow-[0_0_20px_-5px_rgba(251,133,0,0.6)] hover:shadow-[0_0_30px_-5px_rgba(251,133,0,0.8)]">Deploy Projects</a>
-                <a href="https://github.com/mr-captrox" target="_blank" class="px-8 py-3 glass-card text-white font-medium rounded-full hover:text-flutter-orange border-flutter-blue/50">GitHub Repository</a>
-            </div>
-        </section>
+        <!-- HERO: Human, Warm, Asymmetric -->
+        <section class="py-12 md:py-20 border-b border-stoneborder">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 text-xs font-mono text-emerald bg-emerald/10 border border-emerald/20 px-3 py-1 rounded-full mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
+                        <span>Available for AI/ML &amp; Flutter roles · Chattogram, BD</span>
+                    </div>
 
-        <section id="about" class="py-20" data-aos="fade-up" data-aos-delay="100">
-            <div class="glass-card rounded-3xl p-8 md:p-12 flex flex-col md:flex-row gap-10 items-center">
-                <div class="w-full md:w-1/3 relative">
-                    <div class="absolute inset-0 bg-cyan-500/20 blur-2xl rounded-full"></div>
-                    <img src="images/pic2.jpg" alt="Md Sourav Oyaj" class="relative rounded-full w-48 h-48 mx-auto object-cover border-2 border-slate-700/50 grayscale hover:grayscale-0 transition-all duration-500 z-10">
-                </div>
-                <div class="w-full md:w-2/3">
-                    <h3 class="text-3xl font-bold mb-4 text-white">Neural Architecture (About Me)</h3>
-                    <p class="text-slate-400 text-lg leading-relaxed mb-6">
-                        I don't just train models; I build intelligent systems that solve real-world problems. My background lies in optimizing deep learning architectures, engineering data pipelines, and deploying AI solutions that are both accurate and computationally efficient.
+                    <h1 class="text-[1.8rem] sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-ink leading-[1.14] min-h-[8.5rem] sm:min-h-[9rem] lg:min-h-[10.5rem]">
+                        I'm Sourav — <span id="hero-typed" class="font-serif italic font-normal text-cobalt">I train neural networks and ship them inside real apps.</span><span id="hero-cursor" class="inline-block w-[3px] h-[0.92em] bg-coral ml-1 align-middle animate-pulse" aria-hidden="true"></span>
+                    </h1>
+
+                    <p class="mt-4 sm:mt-6 text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
+                        I'm a Computer Science student at <strong class="text-ink font-semibold">IIUC</strong> who loves the messy, practical side of machine learning: cleaning data, designing PyTorch vision models, wiring up RAG chatbots, and wrapping them in clean Flutter interfaces people actually enjoy using.
                     </p>
-                    <div class="flex flex-wrap gap-3 font-mono text-sm">
-                        <span class="px-3 py-1 bg-flutter-blue/20 text-flutter-light rounded-md border border-flutter-blue/50">Computer Vision</span>
-                        <span class="px-3 py-1 bg-flutter-blue/20 text-flutter-light rounded-md border border-flutter-blue/50">LLMs / NLP</span>
-                        <span class="px-3 py-1 bg-flutter-orange/20 text-flutter-orange rounded-md border border-flutter-orange/50">Flutter Mobile</span>
-                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-md border border-slate-700/50">Predictive Modeling</span>
+
+                    <div class="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4">
+                        <a href="#lab" class="w-full sm:w-auto justify-center px-6 py-3 rounded-xl bg-cobalt text-white font-semibold hover:bg-blue-700 transition-colors shadow-sm inline-flex items-center gap-2">
+                            <span>See the Brain &amp; Machine Lab</span>
+                            <span>↓</span>
+                        </a>
+                        <a href="#work" class="w-full sm:w-auto text-center px-6 py-3 rounded-xl bg-white border border-stoneborder text-ink font-semibold hover:border-ink/40 transition-colors">
+                            Selected Projects
+                        </a>
+                        <a href="https://github.com/mr-captrox" target="_blank" rel="noopener" class="w-full sm:w-auto text-center px-4 py-2 sm:py-3 text-sm font-mono text-muted hover:text-ink transition-colors">
+                            github.com/mr-captrox ↗
+                        </a>
+                    </div>
+
+                    <!-- Quick human facts strip -->
+                    <div class="mt-10 pt-6 border-t border-stoneborder grid grid-cols-2 sm:grid-cols-3 gap-6 text-sm">
+                        <div>
+                            <p class="font-mono text-xs text-muted">CURRENTLY STUDYING</p>
+                            <p class="font-semibold text-ink mt-1">B.Sc. in CSE @ IIUC</p>
+                        </div>
+                        <div>
+                            <p class="font-mono text-xs text-muted">MAIN TOOLS</p>
+                            <p class="font-semibold text-ink mt-1">PyTorch · FastAPI · Flutter</p>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1">
+                            <p class="font-mono text-xs text-muted">CERTIFICATION</p>
+                            <p class="font-semibold text-ink mt-1">80h EDGE Mobile Dev</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Studio Portrait Frame -->
+                <div class="lg:col-span-5">
+                    <div class="editorial-card rounded-2xl p-4 bg-white max-w-md mx-auto">
+                        <div class="rounded-xl overflow-hidden bg-amber-50/40 border border-stoneborder">
+                            <img src="My Image.png" alt="Md Sourav Oyaj" class="w-full aspect-square object-cover object-top">
+                        </div>
+                        <div class="mt-4 flex items-center justify-between px-1">
+                            <div>
+                                <p class="font-serif italic text-xl text-ink">Md Sourav Oyaj</p>
+                                <p class="text-xs font-mono text-muted">AI/ML Engineer &amp; Mobile Builder</p>
+                            </div>
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-paper border border-stoneborder text-muted">
+                                @mr-captrox
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="services" class="py-20">
-            <h2 class="text-3xl md:text-5xl font-bold mb-12 text-center" data-aos="fade-up">Core <span class="bg-gradient-to-r from-flutter-blue to-flutter-orange bg-clip-text text-transparent">Specializations</span></h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="glass-card p-8 rounded-2xl border-l-4 border-flutter-blue" data-aos="fade-up" data-aos-delay="100">
-                    <div class="text-flutter-blue text-3xl mb-4">⚛️</div>
-                    <h3 class="text-xl font-bold text-white mb-2">Deep Learning</h3>
-                    <p class="text-slate-400 text-sm">Designing and training custom CNNs, RNNs, and Transformers for complex pattern recognition tasks.</p>
-                </div>
-                <div class="glass-card p-8 rounded-2xl border-l-4 border-flutter-blue" data-aos="fade-up" data-aos-delay="200">
-                    <div class="text-flutter-blue text-3xl mb-4">💬</div>
-                    <h3 class="text-xl font-bold text-white mb-2">NLP & RAG</h3>
-                    <p class="text-slate-400 text-sm">Implementing Retrieval-Augmented Generation systems and fine-tuning Large Language Models for enterprise data.</p>
-                </div>
-                <div class="glass-card p-8 rounded-2xl border-l-4 border-flutter-orange" data-aos="fade-up" data-aos-delay="300">
-                    <div class="text-flutter-orange text-3xl mb-4">⚙️</div>
-                    <h3 class="text-xl font-bold text-white mb-2">MLOps</h3>
-                    <p class="text-slate-400 text-sm">Automating model lifecycles. CI/CD for machine learning, containerization, and cloud deployment architecture.</p>
-                </div>
-                <div class="glass-card p-8 rounded-2xl border-l-4 border-flutter-orange" data-aos="fade-up" data-aos-delay="400">
-                    <div class="text-flutter-orange text-3xl mb-4">🔌</div>
-                    <h3 class="text-xl font-bold text-white mb-2">Flutter & AI Integration</h3>
-                    <p class="text-slate-400 text-sm">Building cross-platform mobile apps with Flutter, seamlessly integrating Python-based ML inference APIs and deploying production-ready AI solutions.</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="stack" class="py-20 grid grid-cols-1 lg:grid-cols-2 gap-10">
-            <div data-aos="fade-right">
-                <h3 class="text-2xl font-bold mb-6 text-white border-l-4 border-flutter-orange pl-4">Technology Stack</h3>
-                <div class="flex flex-wrap gap-3">
-                    <span class="px-4 py-2 glass-card rounded-lg font-mono text-sm text-slate-300 border-l-2 border-flutter-orange">Python</span>
-                    <span class="px-4 py-2 glass-card rounded-lg font-mono text-sm text-slate-300 border-l-2 border-flutter-blue">PyTorch</span>
-                    <span class="px-4 py-2 glass-card rounded-lg font-mono text-sm text-slate-300 border-l-2 border-flutter-blue">TensorFlow</span>
-                    <span class="px-4 py-2 glass-card rounded-lg font-mono text-sm text-slate-300 border-l-2 border-slate-600">Pandas</span>
-                    <span class="px-4 py-2 glass-card rounded-lg font-mono text-sm text-slate-300 border-l-2 border-slate-600">Scikit-Learn</span>
-                    <span class="px-4 py-2 glass-card rounded-lg font-mono text-sm text-slate-300 border-l-2 border-flutter-orange">FastAPI</span>
-                    <span class="px-4 py-2 glass-card rounded-lg font-mono text-sm text-slate-300 border-l-2 border-flutter-blue">Flutter</span>
-                    <span class="px-4 py-2 glass-card rounded-lg font-mono text-sm text-slate-300 border-l-2 border-slate-600">Docker</span>
-                </div>
-            </div>
-            <div data-aos="fade-left">
-                <h3 class="text-2xl font-bold mb-6 text-white border-l-4 border-flutter-blue pl-4">Algorithmic Profiles</h3>
-                <div class="grid grid-cols-2 gap-4">
-                    <a href="https://codeforces.com/profile/mr_captrox" target="_blank" class="glass-card p-4 rounded-xl flex items-center justify-between group border-l-2 border-flutter-blue">
-                        <span class="font-semibold text-slate-200 group-hover:text-flutter-orange">Codeforces</span>
-                        <span class="text-slate-500 group-hover:text-flutter-orange transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">↗</span>
-                    </a>
-                    <a href="https://leetcode.com" target="_blank" class="glass-card p-4 rounded-xl flex items-center justify-between group border-l-2 border-flutter-orange">
-                        <span class="font-semibold text-slate-200 group-hover:text-flutter-orange">LeetCode</span>
-                        <span class="text-slate-500 group-hover:text-flutter-orange transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">↗</span>
-                    </a>
-                    <a href="https://www.hackerrank.com" target="_blank" class="glass-card p-4 rounded-xl flex items-center justify-between group border-l-2 border-flutter-blue">
-                        <span class="font-semibold text-slate-200 group-hover:text-flutter-orange">HackerRank</span>
-                        <span class="text-slate-500 group-hover:text-flutter-orange transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">↗</span>
-                    </a>
-                    <a href="https://www.geeksforgeeks.org" target="_blank" class="glass-card p-4 rounded-xl flex items-center justify-between group border-l-2 border-flutter-orange">
-                        <span class="font-semibold text-slate-200 group-hover:text-flutter-orange">GeeksforGeeks</span>
-                        <span class="text-slate-500 group-hover:text-flutter-orange transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">↗</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section id="github-stats" class="py-20" data-aos="fade-up">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">GitHub <span class="bg-gradient-to-r from-flutter-blue to-flutter-orange bg-clip-text text-transparent">Analytics</span></h2>
-                <p class="text-slate-400">Real-time statistics and contributions.</p>
-            </div>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <div class="glass-card p-2 rounded-2xl overflow-hidden border-2 border-flutter-blue/30" data-aos="flip-left">
-                    <img src="https://github-readme-stats.vercel.app/api?username=mr-captrox&show_icons=true&theme=tokyonight&hide_border=true&bg_color=030617&text_color=f1f5f9&icon_color=FB8500" alt="GitHub Stats" class="w-full rounded-lg">
-                </div>
-                <div class="glass-card p-2 rounded-2xl overflow-hidden border-2 border-flutter-orange/30" data-aos="flip-right">
-                    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=mr-captrox&layout=compact&theme=tokyonight&hide_border=true&bg_color=030617&text_color=f1f5f9&langs_count=8" alt="Top Languages" class="w-full rounded-lg">
-                </div>
-            </div>
-        </section>
-
-        <section id="projects" class="py-20">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Model <span class="bg-gradient-to-r from-flutter-blue to-flutter-orange bg-clip-text text-transparent">Deployments</span></h2>
-                <p class="text-slate-400">Selected research implementations and production-ready applications.</p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="glass-card rounded-2xl overflow-hidden flex flex-col group" data-aos="fade-up" data-aos-delay="100">
-                    <div class="h-48 bg-gradient-to-br from-flutter-blue/20 to-slate-800 relative overflow-hidden">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent z-10"></div>
-                        <div class="absolute w-full h-full bg-flutter-blue/20 group-hover:scale-110 transition-transform duration-500"></div>
-                    </div>
-                    <div class="p-6 relative z-20 -mt-8 flex-grow">
-                        <span class="bg-flutter-blue/30 text-flutter-light text-xs font-mono px-2 py-1 rounded border border-flutter-blue/50">PyTorch • Computer Vision</span>
-                        <h3 class="text-xl font-bold text-white mt-3 mb-2">Automated Retina Analysis</h3>
-                        <p class="text-sm text-slate-400 mb-4">Deep learning model for multi-class ocular disease recognition through vessel segmentation and feature-level fusion framework.</p>
-                        <a href="https://github.com/mr-captrox/retina-analysis" target="_blank" class="text-flutter-orange text-sm font-medium hover:text-flutter-orange/80 flex items-center gap-1 mt-auto">View Source <span>→</span></a>
+        <!-- 01 / ABOUT -->
+        <section id="about" class="py-16 border-b border-stoneborder">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-4">
+                    <span class="font-mono text-xs text-coral font-semibold tracking-wider">01 / ABOUT ME</span>
+                    <h2 class="text-3xl font-bold text-ink mt-2">A builder first, researcher second.</h2>
+                    <div class="mt-6 flex items-center gap-4">
+                        <img src="images/pic2.jpg" alt="Sourav portrait" class="w-16 h-16 rounded-full object-cover border-2 border-white shadow-sm">
+                        <div class="text-sm">
+                            <p class="font-semibold text-ink">Md Sourav Oyaj</p>
+                            <p class="text-muted">Chattogram, Bangladesh</p>
+                        </div>
                     </div>
                 </div>
 
-                <div class="glass-card rounded-2xl overflow-hidden flex flex-col group" data-aos="fade-up" data-aos-delay="200">
-                    <div class="h-48 bg-gradient-to-br from-flutter-orange/20 to-slate-800 relative overflow-hidden">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent z-10"></div>
-                        <div class="absolute w-full h-full bg-flutter-orange/20 group-hover:scale-110 transition-transform duration-500"></div>
-                    </div>
-                    <div class="p-6 relative z-20 -mt-8 flex-grow">
-                        <span class="bg-flutter-orange/30 text-flutter-orange text-xs font-mono px-2 py-1 rounded border border-flutter-orange/50">NLP • RAG • FastAPI</span>
-                        <h3 class="text-xl font-bold text-white mt-3 mb-2">Enterprise Knowledge Bot</h3>
-                        <p class="text-sm text-slate-400 mb-4">Retrieval-Augmented Generation architecture connected to an internal document store, providing hallucination-free answers.</p>
-                        <a href="https://github.com/mr-captrox/rag-knowledge-bot" target="_blank" class="text-flutter-orange text-sm font-medium hover:text-flutter-orange/80 flex items-center gap-1 mt-auto">View Source <span>→</span></a>
-                    </div>
-                </div>
-
-                <div class="glass-card rounded-2xl overflow-hidden flex flex-col group" data-aos="fade-up" data-aos-delay="300">
-                    <div class="h-48 bg-gradient-to-br from-flutter-blue/20 via-flutter-orange/20 to-slate-800 relative overflow-hidden">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent z-10"></div>
-                        <div class="absolute w-full h-full bg-flutter-blue/30 group-hover:scale-110 transition-transform duration-500"></div>
-                    </div>
-                    <div class="p-6 relative z-20 -mt-8 flex-grow">
-                        <span class="bg-flutter-blue/30 text-flutter-light text-xs font-mono px-2 py-1 rounded border border-flutter-blue/50">Flutter • Gemini API • AI</span>
-                        <h3 class="text-xl font-bold text-white mt-3 mb-2">Waste Alert – AI Classifier</h3>
-                        <p class="text-sm text-slate-400 mb-4">Cross-platform Flutter mobile app with real-time waste categorization using Google Gemini Pro Vision API. Features offline capability and cloud sync.</p>
-                        <a href="https://github.com/mr-captrox/waste-alert-flutter" target="_blank" class="text-flutter-orange text-sm font-medium hover:text-flutter-orange/80 flex items-center gap-1 mt-auto">View Source <span>→</span></a>
+                <div class="lg:col-span-8 space-y-4 text-muted text-base sm:text-lg leading-relaxed">
+                    <p>
+                        Most machine learning projects never leave a Jupyter notebook. My goal is the opposite: I want the models I train to run cleanly in someone's hands—whether that's a doctor inspecting retinal scans or a user snapping a photo of waste on their phone.
+                    </p>
+                    <p>
+                        At <strong class="text-ink font-semibold">International Islamic University Chittagong (IIUC)</strong>, I study computer science fundamentals and competitive programming while spending evenings experimenting with CNNs, Retrieval-Augmented Generation (RAG), and Flutter.
+                    </p>
+                    <div class="pt-3 flex flex-wrap gap-2 font-mono text-xs">
+                        <span class="px-3 py-1.5 rounded-lg bg-white border border-stoneborder text-ink">Computer Vision</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white border border-stoneborder text-ink">RAG &amp; LLMs</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white border border-stoneborder text-ink">Flutter + Gemini</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white border border-stoneborder text-ink">FastAPI &amp; Docker</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="py-20 relative" data-aos="fade-up">
-            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-cyan-500/5 blur-[100px] rounded-full pointer-events-none"></div>
-            <div class="glass-card p-10 md:p-16 rounded-3xl text-center relative z-10 border-t-4 border-t-flutter-orange">
-                <p class="text-xl md:text-3xl text-slate-300 font-light italic leading-relaxed mb-6">
-                    "Data is just noise until you build the right architecture to listen to it. I construct systems that turn complexity into clarity."
+        <!-- 02 / INTERACTIVE PICTURED-ANIMATIONS LAB -->
+        <section id="lab" class="py-16 border-b border-stoneborder">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="font-mono text-xs text-cobalt font-semibold tracking-wider">02 / INTERACTIVE VISUAL LAB</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-ink mt-2">Humanoid Brain, Machines, Neural Nets &amp; Pattern Recognition</h2>
+                </div>
+                <p class="text-sm text-muted max-w-sm">
+                    Live pictured-animations running right in your browser. Click the brain or fire the neural network to interact.
                 </p>
-                <div class="font-mono text-cyan-400">— Md Sourav Oyaj</div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+
+                <!-- PANEL 1: Humanoid Brain & Cortical Synapses -->
+                <div class="editorial-card rounded-2xl overflow-hidden flex flex-col">
+                    <div class="p-4 sm:p-5 border-b border-stoneborder flex flex-wrap items-center justify-between gap-3 bg-white">
+                        <div>
+                            <span class="font-mono text-[11px] text-cobalt font-semibold">01 · HUMANOID BRAIN</span>
+                            <h3 class="text-base sm:text-lg font-bold text-ink">Cortical Synapses &amp; Thought Waves</h3>
+                        </div>
+                        <button id="stimulate-brain-btn" class="px-3 py-1.5 rounded-lg bg-blue-50 text-cobalt border border-blue-200 font-mono text-xs font-semibold hover:bg-cobalt hover:text-white transition-colors shrink-0">
+                            Stimulate Cortex
+                        </button>
+                    </div>
+                    <div class="relative h-64 sm:h-72 notebook-grid flex items-center justify-center overflow-hidden p-2">
+                        <div class="relative w-full max-w-[380px] aspect-[380/240]">
+                            <!-- Detailed Humanoid Head & Brain SVG -->
+                            <svg viewBox="0 0 380 240" preserveAspectRatio="xMidYMid meet" class="w-full h-full relative z-10 pointer-events-none">
+                                <!-- Humanoid Profile Silhouette -->
+                                <path d="M135 225 C135 198, 128 188, 114 176 C100 163, 98 145, 102 132 C94 126, 90 116, 97 108 C94 96, 99 86, 106 80 C108 48, 138 22, 185 20 C235 18, 272 48, 274 96 C276 132, 258 164, 240 176 C234 188, 232 204, 234 225"
+                                      fill="#FFFFFF" stroke="#18181B" stroke-width="2" stroke-linecap="round" opacity="0.92"/>
+                                <!-- Neck circuit lines -->
+                                <path d="M155 186 V225 M175 190 V225 M195 190 V225" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4"/>
+                                <!-- Brain Outer Cortex -->
+                                <g class="brain-glow">
+                                    <path d="M126 96 C122 70, 146 42, 186 40 C226 38, 254 62, 252 94 C250 118, 234 134, 212 136 C198 138, 190 148, 184 156 C174 144, 158 138, 142 134 C128 128, 128 112, 126 96 Z"
+                                          fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+                                    <!-- Brain Folds (Gyri) -->
+                                    <path d="M145 78 C156 64, 174 68, 178 82 M186 58 C202 52, 222 64, 218 82 M152 106 C168 96, 186 106, 192 120 M204 100 C220 92, 236 104, 232 118 M172 86 C188 80, 204 88, 208 102"
+                                          fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
+                                </g>
+                                <!-- Cerebellum -->
+                                <path d="M210 136 C228 136, 242 146, 238 158 C232 168, 212 166, 204 154 Z" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/>
+                            </svg>
+                            <!-- Live Synaptic Firing Canvas Overlay -->
+                            <canvas id="brain-canvas" class="absolute inset-0 w-full h-full z-20 cursor-pointer"></canvas>
+                        </div>
+                    </div>
+                    <div class="px-4 sm:px-5 py-3.5 bg-white border-t border-stoneborder flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+                        <span>Tap the cortex to fire neural spikes</span>
+                        <span id="brain-hz" class="font-mono text-cobalt font-semibold">14.2 Hz · Alpha</span>
+                    </div>
+                </div>
+
+                <!-- PANEL 2: Intelligent Machines & Data Pipeline -->
+                <div class="editorial-card rounded-2xl overflow-hidden flex flex-col">
+                    <div class="p-4 sm:p-5 border-b border-stoneborder flex flex-wrap items-center justify-between gap-3 bg-white">
+                        <div>
+                            <span class="font-mono text-[11px] text-coral font-semibold">02 · INTELLIGENT MACHINES</span>
+                            <h3 class="text-base sm:text-lg font-bold text-ink">Compute Engine &amp; Inference Flow</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-md bg-orange-50 text-coral font-mono text-xs font-semibold border border-orange-200 shrink-0">
+                            60 FPS · Live
+                        </span>
+                    </div>
+                    <div class="relative h-64 sm:h-72 notebook-grid flex items-center justify-center overflow-hidden p-3 sm:p-4">
+                        <svg viewBox="0 0 380 220" class="w-full h-full max-w-[380px]">
+                            <!-- Animated Flow Pipes -->
+                            <path d="M56 110 H135" stroke="#2563EB" stroke-width="2.5" class="flow-line"/>
+                            <path d="M225 110 H310" stroke="#059669" stroke-width="2.5" class="flow-line"/>
+                            <path d="M180 48 V78 M180 142 V172" stroke="#EA580C" stroke-width="2" class="flow-line"/>
+
+                            <!-- Left: Robotic Vision Sensor -->
+                            <rect x="16" y="76" width="52" height="68" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
+                            <circle cx="42" cy="110" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+                            <circle cx="42" cy="110" r="6" fill="#2563EB"/>
+                            <text x="42" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#52525B">SENSOR</text>
+
+                            <!-- Center: Interlocking Machine Gears & Tensor Core -->
+                            <g class="gear-cw" style="transform-box: fill-box;">
+                                <circle cx="162" cy="110" r="28" fill="#FFF7ED" stroke="#EA580C" stroke-width="2" stroke-dasharray="6 4"/>
+                                <circle cx="162" cy="110" r="12" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+                            </g>
+                            <g class="gear-ccw" style="transform-box: fill-box;">
+                                <circle cx="206" cy="94" r="20" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" stroke-dasharray="5 3"/>
+                                <circle cx="206" cy="94" r="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+                            </g>
+                            <rect x="148" y="168" width="64" height="24" rx="6" fill="#18181B"/>
+                            <text x="180" y="184" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#FFFFFF">TENSOR CPU</text>
+
+                            <!-- Right: Output Actuator / Mobile App -->
+                            <rect x="304" y="68" width="56" height="84" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
+                            <rect x="313" y="80" width="38" height="24" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+                            <path d="M320 92 L328 98 L342 86" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="313" y="114" width="38" height="6" rx="3" fill="#E2E8F0"/>
+                            <rect x="313" y="126" width="26" height="6" rx="3" fill="#CBD5E1"/>
+                            <text x="332" y="168" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#52525B">OUTPUT</text>
+                        </svg>
+                    </div>
+                    <div class="px-4 sm:px-5 py-3.5 bg-white border-t border-stoneborder flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+                        <span>Sensor input → feature extraction → mobile inference</span>
+                        <span class="font-mono text-emerald font-semibold">Latency ~28ms</span>
+                    </div>
+                </div>
+
+                <!-- PANEL 3: Neural Network Forward-Pass Animator -->
+                <div class="editorial-card rounded-2xl overflow-hidden flex flex-col">
+                    <div class="p-4 sm:p-5 border-b border-stoneborder flex flex-wrap items-center justify-between gap-3 bg-white">
+                        <div>
+                            <span class="font-mono text-[11px] text-emerald font-semibold">03 · NEURAL NETWORK</span>
+                            <h3 class="text-base sm:text-lg font-bold text-ink">Interactive Forward-Pass</h3>
+                        </div>
+                        <button id="fire-nn-btn" class="px-3 py-1.5 rounded-lg bg-emerald/10 text-emerald border border-emerald/30 font-mono text-xs font-semibold hover:bg-emerald hover:text-white transition-colors shrink-0">
+                            Fire Signal
+                        </button>
+                    </div>
+                    <div class="relative h-64 sm:h-72 notebook-grid overflow-hidden">
+                        <canvas id="nn-canvas" class="w-full h-full cursor-pointer"></canvas>
+                    </div>
+                    <div class="px-4 sm:px-5 py-3.5 bg-white border-t border-stoneborder flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+                        <span>4-layer perceptron · tap to fire signal</span>
+                        <span id="nn-status" class="font-mono text-ink font-semibold">Output: 96.4% Match</span>
+                    </div>
+                </div>
+
+                <!-- PANEL 4: Pattern Recognition & Vision Scanner -->
+                <div class="editorial-card rounded-2xl overflow-hidden flex flex-col">
+                    <div class="p-4 sm:p-5 border-b border-stoneborder flex flex-wrap items-center justify-between gap-3 bg-white">
+                        <div>
+                            <span class="font-mono text-[11px] text-amber font-semibold">04 · PATTERN RECOGNITION</span>
+                            <h3 class="text-base sm:text-lg font-bold text-ink">Live Feature &amp; Retina Scanner</h3>
+                        </div>
+                        <button id="next-pattern-btn" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber border border-amber-200 font-mono text-xs font-semibold hover:bg-amber hover:text-white transition-colors shrink-0">
+                            Switch Target
+                        </button>
+                    </div>
+                    <div class="relative h-64 sm:h-72 notebook-grid overflow-hidden flex items-center justify-center">
+                        <!-- Animated Scan Bar -->
+                        <div class="scanner-bar absolute inset-x-8 sm:inset-x-10 top-12 h-[2px] bg-gradient-to-r from-transparent via-coral to-transparent z-20 pointer-events-none"></div>
+                        <canvas id="pattern-canvas" class="w-full h-full relative z-10"></canvas>
+                    </div>
+                    <div class="px-4 sm:px-5 py-3.5 bg-white border-t border-stoneborder flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+                        <span id="pattern-label">Scanning: Retinal Vessel Segmentation</span>
+                        <span id="pattern-conf" class="font-mono text-coral font-semibold">Conf: 94.8%</span>
+                    </div>
+                </div>
+
             </div>
         </section>
 
-        <section id="contact" class="py-20 max-w-2xl mx-auto" data-aos="fade-up">
-            <div class="text-center mb-10">
-                <h2 class="text-3xl font-bold text-white mb-2">Initialize Connection</h2>
-                <p class="text-slate-400">Open to collaborations, research, and engineering roles.</p>
+        <!-- 03 / SELECTED WORK -->
+        <section id="work" class="py-16 border-b border-stoneborder">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="font-mono text-xs text-coral font-semibold tracking-wider">03 / SELECTED WORK</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-ink mt-2">Things I've built &amp; researched</h2>
+                </div>
+                <a href="https://github.com/mr-captrox?tab=repositories" target="_blank" rel="noopener" class="text-sm font-semibold text-cobalt hover:underline">
+                    Browse all repositories ↗
+                </a>
             </div>
-            
-            <form action="https://formspree.io/f/xanqgyov" method="POST" class="glass-card p-8 rounded-2xl flex flex-col gap-4">
-                <div>
-                    <label class="block text-xs font-mono text-slate-400 mb-1">USER.NAME</label>
-                    <input type="text" name="name" required class="w-full bg-slate-900/50 border border-flutter-blue/30 rounded-lg p-3 text-slate-200 focus:outline-none focus:border-flutter-orange transition-colors">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+                <!-- Project 1 -->
+                <article class="editorial-card rounded-2xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-blue-50 text-cobalt font-semibold">PyTorch · Computer Vision</span>
+                            <span class="font-mono text-xs text-muted">01</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-ink mb-2">Automated Retina Analysis</h3>
+                        <p class="text-muted text-sm leading-relaxed mb-5">
+                            Multi-class ocular disease recognition pipeline combining retinal vessel segmentation with feature-level fusion to handle noisy clinical fundus images reliably.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-stoneborder flex items-center justify-between">
+                        <span class="font-mono text-xs text-muted">CNN · Vessel Segmentation</span>
+                        <a href="https://github.com/mr-captrox/retina-analysis" target="_blank" rel="noopener" class="text-sm font-semibold text-cobalt hover:text-ink transition-colors">
+                            Source Code →
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="editorial-card rounded-2xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-emerald/10 text-emerald font-semibold">NLP · RAG · FastAPI</span>
+                            <span class="font-mono text-xs text-muted">02</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-ink mb-2">Enterprise Knowledge Bot</h3>
+                        <p class="text-muted text-sm leading-relaxed mb-5">
+                            Retrieval-Augmented Generation system connected to a private vector document store, returning grounded, citation-backed answers without hallucinating facts.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-stoneborder flex items-center justify-between">
+                        <span class="font-mono text-xs text-muted">Vector Search · FastAPI</span>
+                        <a href="https://github.com/mr-captrox/rag-knowledge-bot" target="_blank" rel="noopener" class="text-sm font-semibold text-cobalt hover:text-ink transition-colors">
+                            Source Code →
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="editorial-card rounded-2xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-orange-50 text-coral font-semibold">Flutter · Gemini Vision</span>
+                            <span class="font-mono text-xs text-muted">03</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-ink mb-2">Waste Alert – AI Classifier</h3>
+                        <p class="text-muted text-sm leading-relaxed mb-5">
+                            Cross-platform Flutter mobile app that classifies waste in real time using Google Gemini Pro Vision API, with offline queuing and cloud sync for field use.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-stoneborder flex items-center justify-between">
+                        <span class="font-mono text-xs text-muted">Dart · Gemini API · Offline</span>
+                        <a href="https://github.com/mr-captrox/waste-alert-flutter" target="_blank" rel="noopener" class="text-sm font-semibold text-cobalt hover:text-ink transition-colors">
+                            Source Code →
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 4 with real screenshot -->
+                <article class="editorial-card rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div class="h-44 overflow-hidden border-b border-stoneborder">
+                        <img src="images/weather-app.jpg" alt="Smart Weather App Screenshot" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-7 flex flex-col justify-between flex-grow">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="font-mono text-xs text-amber font-semibold">Flutter · Live REST API</span>
+                                <span class="font-mono text-xs text-muted">04</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-ink mb-2">Smart Weather &amp; Forecast App</h3>
+                            <p class="text-muted text-sm leading-relaxed mb-4">
+                                Clean mobile weather client delivering real-time atmospheric data, hourly forecasts, and location-aware telemetry.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-stoneborder flex items-center justify-between">
+                            <span class="font-mono text-xs text-muted">Flutter · REST</span>
+                            <a href="https://github.com/mr-captrox" target="_blank" rel="noopener" class="text-sm font-semibold text-cobalt hover:text-ink transition-colors">
+                                GitHub →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 04 / BACKGROUND, SKILLS & PROFILES -->
+        <section id="background" class="py-16 border-b border-stoneborder">
+            <span class="font-mono text-xs text-emerald font-semibold tracking-wider">04 / BACKGROUND &amp; TOOLKIT</span>
+            <h2 class="text-3xl font-bold text-ink mt-2 mb-10">Education, Credentials &amp; Stack</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left: Education & EDGE Certificate -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="editorial-card rounded-2xl p-6">
+                        <p class="font-mono text-xs text-cobalt font-semibold">EDUCATION</p>
+                        <h3 class="text-xl font-bold text-ink mt-1">B.Sc. in Computer Science &amp; Engineering</h3>
+                        <p class="text-sm font-medium text-muted mt-1">International Islamic University Chittagong (IIUC)</p>
+                        <p class="text-sm text-muted leading-relaxed mt-3">
+                            Focusing on Machine Learning, Pattern Recognition, Algorithms, and Software Engineering.
+                        </p>
+                    </div>
+
+                    <div class="editorial-card rounded-2xl p-6 flex flex-col sm:flex-row gap-5 items-start">
+                        <div class="flex-1">
+                            <p class="font-mono text-xs text-coral font-semibold">CERTIFICATION · 80 HOURS</p>
+                            <h3 class="text-lg font-bold text-ink mt-1">Mobile App Development (EDGE Project)</h3>
+                            <p class="text-sm text-muted leading-relaxed mt-2">
+                                Intensive hands-on training covering Flutter UI, REST APIs, and production mobile architecture.
+                            </p>
+                        </div>
+                        <a href="images/edge-certificate.png" target="_blank" class="w-full sm:w-36 shrink-0 rounded-xl overflow-hidden border border-stoneborder hover:border-coral transition-colors block">
+                            <img src="images/edge-certificate.png" alt="EDGE Mobile App Development Certificate" class="w-full h-24 object-cover">
+                            <div class="bg-paper text-center py-1 text-[11px] font-mono text-muted">View ↗</div>
+                        </a>
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-mono text-slate-400 mb-1">USER.EMAIL</label>
-                    <input type="email" name="email" required class="w-full bg-slate-900/50 border border-flutter-blue/30 rounded-lg p-3 text-slate-200 focus:outline-none focus:border-flutter-orange transition-colors">
+
+                <!-- Right: Skills & Competitive Programming -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="editorial-card rounded-2xl p-6">
+                        <p class="font-mono text-xs text-ink font-semibold mb-4">DAILY TOOLKIT</p>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs">
+                            <span class="px-3 py-1.5 rounded-lg bg-blue-50 text-cobalt border border-blue-200">Python</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-orange-50 text-coral border border-orange-200">PyTorch</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber border border-amber-200">TensorFlow</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-emerald/10 text-emerald border border-emerald/20">FastAPI</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 border border-sky-200">Flutter &amp; Dart</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-paper text-ink border border-stoneborder">Scikit-Learn</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-paper text-ink border border-stoneborder">Pandas &amp; NumPy</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-paper text-ink border border-stoneborder">Docker</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-paper text-ink border border-stoneborder">Gemini &amp; Groq APIs</span>
+                        </div>
+                    </div>
+
+                    <div class="editorial-card rounded-2xl p-6">
+                        <p class="font-mono text-xs text-ink font-semibold mb-4">COMPETITIVE PROGRAMMING</p>
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <a href="https://codeforces.com/profile/mr_captrox" target="_blank" rel="noopener" class="p-3 rounded-xl bg-paper border border-stoneborder hover:border-cobalt transition-colors flex justify-between items-center">
+                                <span class="font-semibold text-ink">Codeforces</span><span class="text-muted">↗</span>
+                            </a>
+                            <a href="https://leetcode.com" target="_blank" rel="noopener" class="p-3 rounded-xl bg-paper border border-stoneborder hover:border-coral transition-colors flex justify-between items-center">
+                                <span class="font-semibold text-ink">LeetCode</span><span class="text-muted">↗</span>
+                            </a>
+                            <a href="https://www.hackerrank.com" target="_blank" rel="noopener" class="p-3 rounded-xl bg-paper border border-stoneborder hover:border-emerald transition-colors flex justify-between items-center">
+                                <span class="font-semibold text-ink">HackerRank</span><span class="text-muted">↗</span>
+                            </a>
+                            <a href="https://www.geeksforgeeks.org" target="_blank" rel="noopener" class="p-3 rounded-xl bg-paper border border-stoneborder hover:border-ink transition-colors flex justify-between items-center">
+                                <span class="font-semibold text-ink">GeeksforGeeks</span><span class="text-muted">↗</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-mono text-slate-400 mb-1">PAYLOAD.MESSAGE</label>
-                    <textarea name="message" rows="4" required class="w-full bg-slate-900/50 border border-flutter-blue/30 rounded-lg p-3 text-slate-200 focus:outline-none focus:border-flutter-orange transition-colors resize-none"></textarea>
+            </div>
+        </section>
+
+        <!-- 05 / CONTACT -->
+        <section id="contact" class="py-16">
+            <div class="editorial-card rounded-2xl p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-5 flex flex-col justify-between">
+                    <div>
+                        <span class="font-mono text-xs text-coral font-semibold tracking-wider">05 / SAY HELLO</span>
+                        <h2 class="text-3xl font-bold text-ink mt-2 mb-4">Let's work on something real.</h2>
+                        <p class="text-muted leading-relaxed mb-6">
+                            If you're hiring for an AI/ML or Flutter role, collaborating on research, or just want to chat about models and mobile apps, drop me a note.
+                        </p>
+                    </div>
+                    <div class="space-y-2 text-sm font-mono">
+                        <a href="https://github.com/mr-captrox" target="_blank" rel="noopener" class="block text-ink hover:text-cobalt">→ github.com/mr-captrox</a>
+                        <a href="https://linkedin.com/in/md-sourav-oyaj" target="_blank" rel="noopener" class="block text-ink hover:text-cobalt">→ linkedin.com/in/md-sourav-oyaj</a>
+                    </div>
                 </div>
-                <button type="submit" class="mt-2 w-full bg-flutter-orange/20 text-flutter-orange border border-flutter-orange/50 py-3 rounded-lg font-bold hover:bg-flutter-orange hover:text-slate-950 transition-colors">
-                    EXECUTE POST REQUEST
-                </button>
-            </form>
+
+                <form action="https://formspree.io/f/xanqgyov" method="POST" class="lg:col-span-7 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="name" class="block text-xs font-semibold text-ink mb-1">Your Name</label>
+                            <input id="name" type="text" name="name" required placeholder="Alex Rahman" class="w-full bg-paper border border-stoneborder rounded-xl px-4 py-3 text-ink focus:outline-none focus:bg-white focus:border-cobalt">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-xs font-semibold text-ink mb-1">Email Address</label>
+                            <input id="email" type="email" name="email" required placeholder="alex@example.com" class="w-full bg-paper border border-stoneborder rounded-xl px-4 py-3 text-ink focus:outline-none focus:bg-white focus:border-cobalt">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="message" class="block text-xs font-semibold text-ink mb-1">Message</label>
+                        <textarea id="message" name="message" rows="4" required placeholder="What are you building?" class="w-full bg-paper border border-stoneborder rounded-xl px-4 py-3 text-ink focus:outline-none focus:bg-white focus:border-cobalt resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="px-7 py-3 rounded-xl bg-ink text-white font-semibold hover:bg-cobalt transition-colors">
+                        Send Message →
+                    </button>
+                </form>
+            </div>
         </section>
 
     </main>
 
-    <footer class="border-t border-slate-800 bg-slate-950/80 backdrop-blur py-8 relative z-10">
-        <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p class="text-slate-500 text-sm font-mono">© 2026 Md Sourav Oyaj. All rights reserved.</p>
-            <div class="flex gap-4">
-                <a href="https://github.com/mr-captrox" target="_blank" class="text-slate-400 hover:text-flutter-orange font-mono text-sm">GitHub</a>
-                <a href="https://linkedin.com/in/md-sourav-oyaj" target="_blank" class="text-slate-400 hover:text-flutter-orange font-mono text-sm">LinkedIn</a>
-                <a href="https://twitter.com" target="_blank" class="text-slate-400 hover:text-flutter-orange font-mono text-sm">Twitter</a>
+    <footer class="border-t border-stoneborder bg-white/70 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-muted">
+            <p>© 2026 Md Sourav Oyaj</p>
+            <div class="flex gap-6">
+                <a href="https://github.com/mr-captrox" target="_blank" rel="noopener" class="hover:text-ink">GitHub</a>
+                <a href="https://linkedin.com/in/md-sourav-oyaj" target="_blank" rel="noopener" class="hover:text-ink">LinkedIn</a>
+                <a href="https://codeforces.com/profile/mr_captrox" target="_blank" rel="noopener" class="hover:text-ink">Codeforces</a>
             </div>
         </div>
     </footer>
 
-    <button id="scrollToTopBtn" class="fixed bottom-6 right-6 w-12 h-12 glass-card rounded-full flex items-center justify-center text-flutter-orange opacity-0 transition-opacity z-50 pointer-events-none hover:bg-flutter-orange/20 border-flutter-orange/50">
-        ↑
-    </button>
-
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-    
     <script>
-        // 1. Initialize AOS Scroll Animations
-        AOS.init({
-            duration: 800,
-            once: true,
-            offset: 100,
-        });
+        // Mobile Navigation
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        menuToggle.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+        mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.add('hidden')));
 
-        // 2. Initialize Typed.js for Hero Section
-        new Typed('#typed-text', {
-            strings: ['AI/ML ENGINEER', 'DEEP LEARNING RESEARCHER', 'PYTHON DEVELOPER', 'FLUTTER DEVELOPER'],
-            typeSpeed: 50,
-            backSpeed: 30,
-            backDelay: 1500,
-            loop: true,
-            showCursor: true,
-            cursorChar: '_'
-        });
+        // 1. Subtle Ambient Background Neurons
+        (() => {
+            const canvas = document.getElementById('bg-neuron-canvas');
+            const ctx = canvas.getContext('2d');
+            let w, h, nodes = [];
+            const palette = ['#2563EB', '#EA580C', '#059669'];
 
-        // 3. Initialize Particles.js (Neural Network Look)
-        particlesJS('particles-js', {
-            particles: {
-                number: { value: 60, density: { enable: true, value_area: 800 } },
-                color: { value: '#FB8500' },
-                shape: { type: 'circle' },
-                opacity: { value: 0.3, random: false },
-                size: { value: 3, random: true },
-                line_linked: {
-                    enable: true,
-                    distance: 150,
-                    color: '#FB8500',
-                    opacity: 0.2,
-                    width: 1
-                },
-                move: {
-                    enable: true,
-                    speed: 2,
-                    direction: 'none',
-                    random: false,
-                    straight: false,
-                    out_mode: 'out',
-                    bounce: false,
-                }
-            },
-            interactivity: {
-                detect_on: 'canvas',
-                events: {
-                    onhover: { enable: true, mode: 'grab' },
-                    onclick: { enable: true, mode: 'push' },
-                    resize: true
-                },
-                modes: {
-                    grab: { distance: 140, line_linked: { opacity: 0.8 } },
-                    push: { particles_nb: 3 }
-                }
-            },
-            retina_detect: true
-        });
-
-        // 4. Scroll to Top Logic
-        const topBtn = document.getElementById('scrollToTopBtn');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) {
-                topBtn.classList.remove('opacity-0', 'pointer-events-none');
-                topBtn.classList.add('opacity-100', 'pointer-events-auto');
-            } else {
-                topBtn.classList.add('opacity-0', 'pointer-events-none');
-                topBtn.classList.remove('opacity-100', 'pointer-events-auto');
+            function setup() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = window.innerWidth;
+                h = window.innerHeight;
+                canvas.width = w * dpr;
+                canvas.height = h * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                const count = Math.min(34, Math.max(16, Math.floor((w * h) / 42000)));
+                nodes = Array.from({ length: count }, (_, i) => ({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    vx: (Math.random() - 0.5) * 0.3,
+                    vy: (Math.random() - 0.5) * 0.3,
+                    color: palette[i % palette.length]
+                }));
             }
-        });
 
-        topBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                for (let i = 0; i < nodes.length; i++) {
+                    const a = nodes[i];
+                    a.x += a.vx; a.y += a.vy;
+                    if (a.x < 0 || a.x > w) a.vx *= -1;
+                    if (a.y < 0 || a.y > h) a.vy *= -1;
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const b = nodes[j];
+                        const d = Math.hypot(a.x - b.x, a.y - b.y);
+                        if (d < 150) {
+                            ctx.beginPath();
+                            ctx.moveTo(a.x, a.y);
+                            ctx.lineTo(b.x, b.y);
+                            ctx.strokeStyle = `rgba(37, 99, 235, ${(1 - d / 150) * 0.10})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                    ctx.beginPath();
+                    ctx.arc(a.x, a.y, 2, 0, Math.PI * 2);
+                    ctx.fillStyle = a.color;
+                    ctx.globalAlpha = 0.28;
+                    ctx.fill();
+                    ctx.globalAlpha = 1;
+                }
+                requestAnimationFrame(draw);
+            }
+            window.addEventListener('resize', setup);
+            setup();
+            draw();
+        })();
+
+        // 2. Humanoid Brain Cortical Synapse Overlay
+        (() => {
+            const canvas = document.getElementById('brain-canvas');
+            const ctx = canvas.getContext('2d');
+            const hzEl = document.getElementById('brain-hz');
+            const stimBtn = document.getElementById('stimulate-brain-btn');
+            let w, h, sparks = [];
+
+            // Normalized cortex anchor points matching the SVG brain region
+            const cortexNodes = [
+                { nx: 0.41, ny: 0.34 }, { nx: 0.48, ny: 0.26 }, { nx: 0.56, ny: 0.25 },
+                { nx: 0.62, ny: 0.35 }, { nx: 0.58, ny: 0.48 }, { nx: 0.49, ny: 0.46 },
+                { nx: 0.40, ny: 0.48 }, { nx: 0.45, ny: 0.38 }, { nx: 0.54, ny: 0.37 }
+            ];
+
+            function resize() {
+                const rect = canvas.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = rect.width; h = rect.height;
+                canvas.width = w * dpr; canvas.height = h * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function fireBurst() {
+                for (let i = 0; i < 6; i++) {
+                    const a = Math.floor(Math.random() * cortexNodes.length);
+                    let b = Math.floor(Math.random() * cortexNodes.length);
+                    if (a === b) b = (a + 1) % cortexNodes.length;
+                    sparks.push({
+                        from: cortexNodes[a],
+                        to: cortexNodes[b],
+                        t: 0,
+                        speed: 0.03 + Math.random() * 0.025,
+                        color: i % 2 === 0 ? '#2563EB' : '#EA580C'
+                    });
+                }
+                const hz = (12 + Math.random() * 18).toFixed(1);
+                hzEl.textContent = `${hz} Hz · ${hz > 20 ? 'Beta Active' : 'Alpha'}`;
+            }
+
+            canvas.addEventListener('click', fireBurst);
+            stimBtn.addEventListener('click', fireBurst);
+
+            let tick = 0;
+            function loop() {
+                ctx.clearRect(0, 0, w, h);
+                tick++;
+                if (tick % 50 === 0) fireBurst();
+
+                // Draw cortical nodes
+                cortexNodes.forEach(n => {
+                    ctx.beginPath();
+                    ctx.arc(n.nx * w, n.ny * h, 3, 0, Math.PI * 2);
+                    ctx.fillStyle = '#2563EB';
+                    ctx.globalAlpha = 0.55;
+                    ctx.fill();
+                    ctx.globalAlpha = 1;
+                });
+
+                // Draw travelling synaptic sparks
+                for (let i = sparks.length - 1; i >= 0; i--) {
+                    const s = sparks[i];
+                    s.t += s.speed;
+                    if (s.t >= 1) { sparks.splice(i, 1); continue; }
+                    const x1 = s.from.nx * w, y1 = s.from.ny * h;
+                    const x2 = s.to.nx * w, y2 = s.to.ny * h;
+                    const cx = x1 + (x2 - x1) * s.t;
+                    const cy = y1 + (y2 - y1) * s.t;
+
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1);
+                    ctx.lineTo(cx, cy);
+                    ctx.strokeStyle = s.color;
+                    ctx.globalAlpha = 0.35;
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 3.8, 0, Math.PI * 2);
+                    ctx.fillStyle = s.color;
+                    ctx.globalAlpha = 0.95;
+                    ctx.fill();
+                    ctx.globalAlpha = 1;
+                }
+                requestAnimationFrame(loop);
+            }
+            window.addEventListener('resize', resize);
+            resize();
+            loop();
+        })();
+
+        // 3. Interactive 4-Layer Neural Network Forward-Pass
+        (() => {
+            const canvas = document.getElementById('nn-canvas');
+            const ctx = canvas.getContext('2d');
+            const fireBtn = document.getElementById('fire-nn-btn');
+            const statusEl = document.getElementById('nn-status');
+            const layers = [3, 5, 4, 2];
+            let w, h, nodes = [], signals = [];
+
+            function layout() {
+                const rect = canvas.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = rect.width; h = rect.height;
+                canvas.width = w * dpr; canvas.height = h * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                nodes = [];
+                const padX = Math.max(28, Math.min(54, w * 0.12));
+                const stepX = (w - padX * 2) / (layers.length - 1);
+                layers.forEach((count, lIdx) => {
+                    const col = [];
+                    const stepY = h / (count + 1);
+                    for (let i = 0; i < count; i++) {
+                        col.push({ x: padX + lIdx * stepX, y: stepY * (i + 1), act: 0.15 });
+                    }
+                    nodes.push(col);
+                });
+            }
+
+            function firePass() {
+                nodes[0].forEach(n => { n.act = 1; });
+                for (let i = 0; i < layers[0]; i++) {
+                    for (let j = 0; j < layers[1]; j++) {
+                        signals.push({ l: 0, i, j, t: 0, speed: 0.045 });
+                    }
+                }
+                const conf = (91 + Math.random() * 8.2).toFixed(1);
+                statusEl.textContent = `Output: ${conf}% Match`;
+            }
+
+            fireBtn.addEventListener('click', firePass);
+            canvas.addEventListener('click', firePass);
+
+            let frame = 0;
+            function render() {
+                ctx.clearRect(0, 0, w, h);
+                frame++;
+                if (frame % 130 === 0) firePass();
+
+                // Draw static weights
+                for (let l = 0; l < nodes.length - 1; l++) {
+                    for (const a of nodes[l]) {
+                        for (const b of nodes[l + 1]) {
+                            ctx.beginPath();
+                            ctx.moveTo(a.x, a.y);
+                            ctx.lineTo(b.x, b.y);
+                            ctx.strokeStyle = 'rgba(24, 24, 27, 0.10)';
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                // Propagate signals
+                for (let s = signals.length - 1; s >= 0; s--) {
+                    const sig = signals[s];
+                    sig.t += sig.speed;
+                    const from = nodes[sig.l][sig.i];
+                    const to = nodes[sig.l + 1][sig.j];
+                    if (sig.t >= 1) {
+                        to.act = 1;
+                        if (sig.l + 1 < nodes.length - 1 && sig.i === 0) {
+                            for (let k = 0; k < layers[sig.l + 2]; k++) {
+                                signals.push({ l: sig.l + 1, i: sig.j, j: k, t: 0, speed: 0.045 });
+                            }
+                        }
+                        signals.splice(s, 1);
+                        continue;
+                    }
+                    const px = from.x + (to.x - from.x) * sig.t;
+                    const py = from.y + (to.y - from.y) * sig.t;
+                    ctx.beginPath();
+                    ctx.arc(px, py, 3, 0, Math.PI * 2);
+                    ctx.fillStyle = '#059669';
+                    ctx.fill();
+                }
+
+                // Draw nodes
+                const layerColors = ['#2563EB', '#059669', '#EA580C', '#18181B'];
+                nodes.forEach((col, lIdx) => {
+                    col.forEach(n => {
+                        n.act = Math.max(0.15, n.act * 0.96);
+                        ctx.beginPath();
+                        ctx.arc(n.x, n.y, 8 + n.act * 4, 0, Math.PI * 2);
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.fill();
+                        ctx.lineWidth = 2;
+                        ctx.strokeStyle = layerColors[lIdx];
+                        ctx.stroke();
+
+                        ctx.beginPath();
+                        ctx.arc(n.x, n.y, 4, 0, Math.PI * 2);
+                        ctx.fillStyle = layerColors[lIdx];
+                        ctx.globalAlpha = n.act;
+                        ctx.fill();
+                        ctx.globalAlpha = 1;
+                    });
+                });
+
+                requestAnimationFrame(render);
+            }
+            window.addEventListener('resize', layout);
+            layout();
+            firePass();
+            render();
+        })();
+
+        // 4. Pattern Recognition & Vision Scanner Canvas
+        (() => {
+            const canvas = document.getElementById('pattern-canvas');
+            const ctx = canvas.getContext('2d');
+            const nextBtn = document.getElementById('next-pattern-btn');
+            const labelEl = document.getElementById('pattern-label');
+            const confEl = document.getElementById('pattern-conf');
+            let w, h, mode = 0, t = 0;
+
+            const targets = [
+                { name: 'Scanning: Retinal Vessel Segmentation', conf: 'Conf: 94.8%', box: 'RETINA_OK' },
+                { name: 'Scanning: Waste Alert · Recyclable PET', conf: 'Conf: 92.3%', box: 'PET_BOTTLE' },
+                { name: 'Scanning: Feature Keypoint Topology', conf: 'Conf: 97.1%', box: 'PATTERN_MATCH' }
+            ];
+
+            function resize() {
+                const rect = canvas.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = rect.width; h = rect.height;
+                canvas.width = w * dpr; canvas.height = h * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            nextBtn.addEventListener('click', () => {
+                mode = (mode + 1) % targets.length;
+                labelEl.textContent = targets[mode].name;
+                confEl.textContent = targets[mode].conf;
+            });
+
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                t += 0.03;
+                const cx = w / 2, cy = h / 2;
+
+                // Target silhouette depending on mode
+                ctx.save();
+                if (mode === 0) {
+                    // Retina circle + vessel branches
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 52, 0, Math.PI * 2);
+                    ctx.fillStyle = '#FFF7ED';
+                    ctx.fill();
+                    ctx.strokeStyle = '#EA580C';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.moveTo(cx - 40, cy);
+                    ctx.quadraticCurveTo(cx - 10, cy - 20, cx + 36, cy - 12);
+                    ctx.moveTo(cx - 32, cy + 16);
+                    ctx.quadraticCurveTo(cx, cy + 4, cx + 38, cy + 20);
+                    ctx.strokeStyle = '#2563EB';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                } else if (mode === 1) {
+                    // Geometric object silhouette
+                    ctx.fillStyle = '#ECFDF5';
+                    ctx.strokeStyle = '#059669';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.roundRect(cx - 28, cy - 48, 56, 96, 12);
+                    ctx.fill();
+                    ctx.stroke();
+                } else {
+                    // Polygon feature mesh
+                    ctx.beginPath();
+                    for (let i = 0; i < 6; i++) {
+                        const ang = (i / 6) * Math.PI * 2 + t * 0.3;
+                        const px = cx + Math.cos(ang) * 48;
+                        const py = cy + Math.sin(ang) * 48;
+                        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+                    }
+                    ctx.closePath();
+                    ctx.fillStyle = '#EFF6FF';
+                    ctx.fill();
+                    ctx.strokeStyle = '#2563EB';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
+                ctx.restore();
+
+                // Animated Detection Bounding Box Corners
+                const bw = 136 + Math.sin(t) * 4;
+                const bh = 124 + Math.cos(t) * 4;
+                const x0 = cx - bw / 2, y0 = cy - bh / 2;
+                const corner = 16;
+
+                ctx.strokeStyle = '#18181B';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                // Top-left
+                ctx.moveTo(x0, y0 + corner); ctx.lineTo(x0, y0); ctx.lineTo(x0 + corner, y0);
+                // Top-right
+                ctx.moveTo(x0 + bw - corner, y0); ctx.lineTo(x0 + bw, y0); ctx.lineTo(x0 + bw, y0 + corner);
+                // Bottom-left
+                ctx.moveTo(x0, y0 + bh - corner); ctx.lineTo(x0, y0 + bh); ctx.lineTo(x0 + corner, y0 + bh);
+                // Bottom-right
+                ctx.moveTo(x0 + bw - corner, y0 + bh); ctx.lineTo(x0 + bw, y0 + bh); ctx.lineTo(x0 + bw, y0 + bh - corner);
+                ctx.stroke();
+
+                // Bounding box tag
+                ctx.fillStyle = '#18181B';
+                ctx.fillRect(x0, y0 - 20, 96, 18);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '600 10px "JetBrains Mono", monospace';
+                ctx.fillText(targets[mode].box, x0 + 6, y0 - 7);
+
+                // Pulsing Keypoint dots
+                for (let k = 0; k < 5; k++) {
+                    const kx = cx + Math.cos(t * 0.8 + k * 1.3) * 30;
+                    const ky = cy + Math.sin(t * 0.9 + k * 1.7) * 26;
+                    ctx.beginPath();
+                    ctx.arc(kx, ky, 3.2, 0, Math.PI * 2);
+                    ctx.fillStyle = k % 2 === 0 ? '#EA580C' : '#2563EB';
+                    ctx.fill();
+                }
+
+                requestAnimationFrame(draw);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            draw();
+        })();
+
+        // 5. Hero Typewriter & Cursor Eraser
+        (() => {
+            const el = document.getElementById('hero-typed');
+            if (!el) return;
+            const phrases = [
+                'I train neural networks and ship them inside real apps.',
+                'I build artificial intelligence & machine learning systems.',
+                'I develop cross-platform mobile & web apps.',
+                'I integrate AI seamlessly into any existing system.'
+            ];
+            let pIdx = 0;
+            let cIdx = phrases[0].length;
+            let deleting = true;
+
+            function step() {
+                const current = phrases[pIdx];
+                if (deleting) {
+                    cIdx--;
+                    el.textContent = current.slice(0, cIdx);
+                    if (cIdx <= 0) {
+                        deleting = false;
+                        pIdx = (pIdx + 1) % phrases.length;
+                        setTimeout(step, 320);
+                        return;
+                    }
+                    setTimeout(step, 26);
+                } else {
+                    cIdx++;
+                    el.textContent = current.slice(0, cIdx);
+                    if (cIdx >= current.length) {
+                        deleting = true;
+                        setTimeout(step, 2100);
+                        return;
+                    }
+                    setTimeout(step, 46);
+                }
+            }
+
+            setTimeout(step, 2000);
+        })();
     </script>
 </body>
 </html>
